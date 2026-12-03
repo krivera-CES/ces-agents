@@ -1,0 +1,21 @@
+{
+  "_read_me": "Rename this file to .mcp.json. If you sign in to Claude Code with the same claude.ai account that has your connectors (Gmail krivera@ces.plus, Zoho CRM, Zoho Books, Google Drive, Google Calendar, Google Sheets, Plaud), those connectors are usually available already and you only need the servers below that are missing. Server names must stay Gmail, Zoho_CRM, Zoho_Books, Google_Drive, Google_Calendar, Google_Sheets and Plaud so the tool names in .claude/settings.json match. Copy each URL from the provider's MCP setup page; the ones below are placeholders.",
+  "mcpServers": {
+    "Zoho_CRM": {
+      "type": "http",
+      "url": "PASTE_YOUR_ZOHO_MCP_URL_FOR_CRM_HERE"
+    },
+    "Zoho_Books": {
+      "type": "http",
+      "url": "PASTE_YOUR_ZOHO_MCP_URL_FOR_BOOKS_HERE"
+    },
+    "Gmail": {
+      "type": "http",
+      "url": "PASTE_GMAIL_MCP_URL_HERE"
+    },
+    "Plaud": {
+      "type": "http",
+      "url": "PASTE_PLAUD_MCP_URL_HERE"
+    }
+  }
+}
