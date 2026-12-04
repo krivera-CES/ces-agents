@@ -60,5 +60,5 @@ Proposed Deal, not created: Tomlinson Residence - Outdoor Cameras; stage Enginee
 - Andres: attachment contents, pole and labor cost basis, exclusions, options layout.
 - Rodrigo or Edgard: cable route, attic access, conduit destination, run length, router ports, power at the pole.
 - Marisol: payment 2 trigger, tax county.
-- Andres: review email draft saved December 4 (in KR's drafts, not sent), answer asked by Monday December 7.
+- Team review email drafted December 4 (To Andres, Jessied, Elkin, Rodrigo; cc Alex; proposal and photos attached), not sent. Asks: Andres by Monday December 7, Rodrigo with Edgard by Tuesday December 8, Elkin options with sample views by Wednesday December 9, Jessied to coordinate a return visit if needed. The earlier Andres-only draft is superseded.
 - KR: client full name, email, phone, address, city, lead source, Deal approval, reply to Jessied's November 20 email.
