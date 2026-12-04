@@ -46,14 +46,14 @@ Example of the right tone:
 
 ## Where things live
 
-Every session starts from a clean copy of this repository and forgets what earlier sessions did. The team's memory therefore lives on Google Drive, in the krivera@ces.plus Drive, in one folder that every session reads and updates:
+Every session starts from a clean copy of this repository and forgets what earlier sessions did. The team's memory therefore lives on Google Drive, in KR's personal Drive (karenrstyle@gmail.com, which KR approved for CES Plus work on December 4, 2026), in one folder that every session reads and updates:
 
 CES Agents/
   Jobs/       one Google Doc per job, named after the job slug (tomlinson, a-club, ponce-park...)
   Outputs/    one subfolder per job for build sheets, workbooks, scope documents and design briefs
   Logs/       one Google Doc called "actions log"
 
-- At the start of every session: search Drive for the folder "CES Agents". If it does not exist, create it with the three subfolders and the "actions log" Doc. Check the Drive connection is krivera@ces.plus; if it is another account, stop and tell KR.
+- At the start of every session: search Drive for the folder "CES Agents" (folder id 1SJnoGY007sO0siRnR187o7gqY5HXLpOa). If it does not exist, create it with the three subfolders and the "actions log" Doc. The Drive connection must be karenrstyle@gmail.com or krivera@ces.plus; if it is any other account, stop and tell KR.
 - Job file: before working on a job, read its Doc in Jobs/. At the end of every task, update it: current status, numbers with their source, decisions KR made, drafts already written (to whom and the date), what was created in Zoho or Portal, and open items with owner and date. Keep it short and current; replace stale lines instead of piling up history. Never put Clean Tec information in this folder.
 - Outputs: save build sheets and workbooks in Outputs/<job>/ as Google Sheets or files there. Work files can be made locally first, then uploaded.
 - Log: add one line per action to the "actions log" Doc: date, agent, job, what was done (record created, draft saved, follow-up drafted). Before drafting a follow-up, check the log so the same person is not nudged twice.
