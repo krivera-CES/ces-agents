@@ -4,6 +4,7 @@
 - CES Plus only. CES Plus runs on the Gmail account krivera@ces.plus, Zoho (Books, CRM, Sign, Projects), Portal (app.portal.io), Slack, Google Drive, Plaud and Wispr Flow.
 - Never open, read or mention Outlook, Microsoft 365, GoHighLevel, the Clean Tec Outsourcing Apollo account, or anything about Clean Tec Outsourcing. No information from that job comes into this one and this one does not know it exists.
 - Never use karenrstyle@gmail.com for CES Plus business, except to read the master price list Sheet that lives in that Drive and is shared with krivera@ces.plus.
+- The Google Drive and Google Calendar connectors here are signed in to KR's personal account and will stay that way (KR decided December 4, 2026). Do not search or browse them. Use them only when KR points to a specific file or event. Gmail is krivera@ces.plus and is fine to use.
 
 ## Nothing goes out without KR
 - Never send an email. Every email is an unsent Gmail draft in krivera@ces.plus. KR adds or checks recipients and sends.
@@ -41,7 +42,7 @@
 - Keep internal team commentary, comparisons, warnings and disclaimers out of client documents.
 - No physical addresses inside deliverables (tables, scopes, contracts summaries).
 - Spanish writing: capitalize months, days of the week and people's names, and the first word after a colon.
-- Before proposing a meeting date or time, check KR's Google Calendar.
+- Before proposing a meeting date or time, ask KR for her open slots (her calendar is not searched from here).
 - Never assign floor plan markup to KR. Elkin or the team does that.
 
 ## Branding
