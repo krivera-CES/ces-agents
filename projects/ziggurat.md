@@ -1,0 +1,19 @@
+# Ziggurat (Allen Morris)
+
+Last updated: December 4, 2026
+
+## Contacts
+Derek Cardenas (DCardenas@allenmorris.com), Amanda Brown (ABrown@allenmorris.com), Andres Hoyos (AHoyos@allenmorris.com), Allen Morris. Formal, concise English.
+
+## Design plans
+- Version 1 sent October 2, 2026 (10-2-2026_Ziggurat__LV_V01.pdf and 10-2-2026_Ziggurat_AC_V01.pdf).
+- October 28: the review meeting with Allen Morris. KR sent the version 2 changes to the team on October 30 (Gmail thread 1a18e3654aab918d).
+- Version 2 received from Jessied on December 4: 12-3-2026_Ziggurat__LV_V02.pdf and 12-3-2026_Ziggurat_AC_V02.pdf, 8 sheets each. Copies are in outputs/ziggurat/.
+- Client email "Ziggurat Design Plans v2" drafted December 4: To Derek, Amanda and Andres Hoyos, cc Alex. Not sent. KR attaches the two PDFs before sending; together they are over the Gmail connector's size limit.
+- Residences design (PH-A, PH-B, Unit 207, Unit 209) sent to Amanda on November 17.
+
+## Open items
+- Keyless entry for all units: Derek asked on October 29, and KR replied that options would follow. The team was asked for options (finishes, integration with building access control and the unit system, approximate price) on October 30. No options received yet.
+- Garage arm barriers: check noise levels on the datasheets.
+- Pool cameras: pending the insurance decision.
+- Level 6 rooftop: reference only until the operator layout arrives.
