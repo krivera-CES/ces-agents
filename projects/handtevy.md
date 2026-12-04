@@ -17,8 +17,8 @@ Orelvis Vazquez, Chief Technology Officer, Handtevy. ovazquez@handtevy.com. Dire
 - Juan had earlier worked with another integrator (Interlink) on this. Verkada helps cover the cost of the new Alarms migration (Juan, November 19).
 
 ## Status
-New lead. Not answered yet. No Zoho record checked or created.
+New lead. Reply drafted December 4 in Juan's thread (not sent): walk-through proposed for Wednesday, December 9 at 12:00 PM, site location requested. No Zoho record checked or created.
 
 ## Open items
-- KR to give her available times for a walk-through next week.
+- Waiting on Orelvis to confirm Wednesday December 9 at noon and send the site location.
 - KR to decide whether to log the lead in Zoho CRM. Lead source: referral from Juan at Verkada.
