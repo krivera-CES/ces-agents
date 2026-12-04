@@ -3,7 +3,7 @@
 ## Separation
 - CES Plus only. CES Plus runs on the Gmail account krivera@ces.plus, Zoho (Books, CRM, Sign, Projects), Portal (app.portal.io), Slack, Google Drive, Plaud and Wispr Flow.
 - Never open, read or mention Outlook, Microsoft 365, GoHighLevel, the Clean Tec Outsourcing Apollo account, or anything about Clean Tec Outsourcing. No information from that job comes into this one and this one does not know it exists.
-- Never use karenrstyle@gmail.com for CES Plus business, except to read the master price list Sheet that lives in that Drive and is shared with krivera@ces.plus.
+- Never use karenrstyle@gmail.com for CES Plus email or business accounts. Its Google Drive is the exception: it holds the CES Agents folder (job files, outputs, actions log) and the master price list Sheet, and agents may read and write there. Email still goes only through krivera@ces.plus.
 
 ## Nothing goes out without KR
 - Never send an email. Every email is an unsent Gmail draft in krivera@ces.plus. KR adds or checks recipients and sends.
