@@ -13,7 +13,7 @@ Derek Cardenas (DCardenas@allenmorris.com), Amanda Brown (ABrown@allenmorris.com
 - Residences design (PH-A, PH-B, Unit 207, Unit 209) sent to Amanda on November 17.
 
 ## Open items
-- Keyless entry for all units: On October 29 Derek flagged that the design does not include keyless entry for the units and asked for a nice-looking system. Step 1: add keyless entry at every unit entry door to the plans. Draft to Jessied, Elkin and Andres (cc Alex) saved December 4, not sent. Step 2, later: propose the system (finishes, integration with building access control and the unit system, approximate price, as KR asked on October 30).
+- Keyless entry for all units: On October 29 Derek flagged that the design does not include keyless entry for the units and asked for a nice-looking system. Step 1: add keyless entry at every unit entry door to the plans. Step 2: propose the system (finishes, integration with building access control and the unit system, approximate price, as KR asked on October 30). Both asks are in one draft to Jessied, Elkin and Andres (cc Alex), saved December 4, not sent.
 - Garage arm barriers: check noise levels on the datasheets.
 - Pool cameras: pending the insurance decision.
 - Level 6 rooftop: reference only until the operator layout arrives.
