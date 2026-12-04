@@ -1,6 +1,6 @@
 # Active CES Plus jobs (as of December 3, 2026)
 
-Use these names and aliases to match emails, recordings and Zoho records. Each job gets its own file in projects/ with the details. Confirm status in Zoho and Gmail before reporting; this list is a starting map, not the truth.
+Use these names and aliases to match emails, recordings and Zoho records. Each job gets its own job file (a Google Doc in CES Agents/Jobs on Drive) with the details. Confirm status in Zoho and Gmail before reporting; this list is a starting map, not the truth.
 
 | Job | Also called | Client / contact | Type | Where it stands |
 |---|---|---|---|---|

@@ -12,7 +12,7 @@ Portal holds the CES Plus product catalog with costs and sell prices, and is whe
 ## How to reach Portal without KR's computer (pick the first one that works)
 1. Portal API or Portal's Zapier / Make integration. Needs an API key or a connected Make scenario from CES (open to-do: ask Andres or Portal support). If it is set up, the key is in the environment variable PORTAL_API_KEY and the Make webhook in PORTAL_MAKE_WEBHOOK. Never print either value.
 2. Portal's Zoho integration (beta) for the push from Portal to Zoho Books after acceptance.
-3. Fallback that always works: build a Portal-ready build sheet (Google Sheet or CSV in outputs/<job>/) with one tab per area: area, brand, model, description, quantity, unit cost (from Portal catalog or price file), labor lines with no price, scope text. Andres or KR loads it into Portal. Say clearly that you used the fallback.
+3. Fallback that always works: build a Portal-ready build sheet (Google Sheet in CES Agents/Outputs/<job> on Drive) with one tab per area: area, brand, model, description, quantity, unit cost (from Portal catalog or price file), labor lines with no price, scope text. Andres or KR loads it into Portal. Say clearly that you used the fallback.
 
 ## Prompt to give KR when she has to do a Portal step herself (Claude in Chrome)
 Always produce a numbered prompt with: the proposal number, exactly which lines to add, change or remove, "do not change any other line, quantity, model or price", the PDF Preview step (Attachments Show All, Area Options Show All), and "stop and ask if anything is unclear".

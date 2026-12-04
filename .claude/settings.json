@@ -79,10 +79,14 @@
       "mcp__Plaud__get_transcript",
       "mcp__Plaud__get_note",
       "Read",
-      "Write(./projects/**)",
-      "Write(./outputs/**)",
-      "Write(./logs/**)",
-      "Bash(python3:*)"
+      "Bash(python3:*)",
+      "mcp__Google_Drive__create_file",
+      "mcp__Google_Drive__update_file",
+      "mcp__Google_Drive__get_file_metadata",
+      "mcp__Google_Drive__list_recent_files",
+      "mcp__Google_Sheets__update_values",
+      "mcp__Google_Sheets__append_values",
+      "Write(/tmp/**)"
     ]
   }
 }

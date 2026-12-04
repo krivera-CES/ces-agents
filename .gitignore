@@ -1,0 +1,16 @@
+# Client files stay in Gmail, Google Drive or Plaud, never in this repository
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.gif
+*.webp
+*.pdf
+*.mov
+*.mp4
+!reference/brand/*.png
+.env
+.mcp.json
+projects/
+outputs/
+logs/
