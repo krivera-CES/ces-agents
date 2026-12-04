@@ -17,7 +17,7 @@ Write KR a short summary: customer name as it will appear, project or service an
 
 ## Emails (Gmail drafts, Spanish, first person singular, "Best,")
 1. Kickoff: To Jessied, Marisol, Silvia, Andres, Rodrigo, Martín. Cc Alex. Subject "<Proyecto> - Acuerdo y <número de orden de venta> para revisión". The approved quote, that the technical visit is coordinated once the deposit arrives, that Elkin starts the design (projects), a request to Silvia for the retainer invoice, and the client contacts (name, role, email, phone).
-2. Procurement: To Martín and Andres. Cc Jessied, Rodrigo, Marisol, Alex, KR. Subject "<Proyecto> - Compras". Attach outputs/<job>/<Job>_Cost_vs_Sale_R0.xlsx and list long-lead items.
+2. Procurement: To Martín and Andres. Cc Jessied, Rodrigo, Marisol, Alex, KR. Subject "<Proyecto> - Compras". Link the <Job> Cost vs Sale R0 workbook from CES Agents/Outputs/<job> on Drive and list long-lead items.
 
 ## Cost versus sale workbook
 Every sales order line with sell price, known cost and source, blanks for Andres and Martín to fill, margin per line and total with formulas. This is the job's financial analysis file; the project-manager agent keeps it current against the purchase orders.

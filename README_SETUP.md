@@ -25,9 +25,7 @@ ces-plus-agents/
     quotes/    Past CES proposals as PDF (add them).
     design/    Elkin's Ziggurat plan set (add it).
     brand/     CES Spaces logo (add it as ces-spaces-logo.png).
-  projects/    One file per job; the agents write here.
-  outputs/     Build sheets, workbooks, design briefs.
-  logs/        One line per action.
+  (Job notes, outputs and the log live on Google Drive in the CES Agents folder, not here.)
 
 ## Files you still need to add (download them from the claude.ai CES PLUS project)
 

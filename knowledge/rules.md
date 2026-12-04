@@ -15,7 +15,7 @@
 
 ## Client files
 - Do not put site photos in proposals for now.
-- Never copy photos, PDFs, plans, signed documents or other client files into the GitHub repository. Leave them in Gmail, Google Drive or Plaud and write only the file name and link in projects/<job>.md.
+- Never copy photos, PDFs, plans, signed documents or other client files into the GitHub repository. Leave them in Gmail, Google Drive or Plaud and write only the file name and link in the job file in CES Agents/Jobs on Drive.
 
 ## Numbers
 - Exact numbers only. Every figure comes from a source you can name (vendor quote, price file, Portal catalog, signed proposal, Zoho record).

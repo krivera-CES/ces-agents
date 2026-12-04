@@ -11,3 +11,6 @@
 !reference/brand/*.png
 .env
 .mcp.json
+projects/
+outputs/
+logs/
