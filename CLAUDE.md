@@ -49,3 +49,4 @@ Example of the right tone:
 - Project memory: `projects/<job-slug>.md`, one file per job. Update it at the end of every task with what changed, the numbers, and the open items. Never put Clean Tec information in this folder.
 - Outputs you create (build sheets, workbooks, scope documents): `outputs/<job-slug>/`, and a copy in the job folder on Google Drive when the Drive connection is available.
 - Logs: append one line per action to `logs/actions.log` with date, agent, job, and what was done (record created, draft saved, etc.).
+- Never save site photos, client PDFs, signed proposals, plans or any other client file into this repository. Read them where they live (Gmail, Google Drive, Plaud) and refer to them by name and link in the job file. Photos are not used in proposals for now.
