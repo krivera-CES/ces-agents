@@ -31,4 +31,4 @@ Use these names and aliases to match emails, recordings and Zoho records. Each j
 | Alejandro Sarasino | Torres Doral | | City permit renewal | Follow-up |
 | Luxury Home Summit leads | Omni | Summit attendee list | Leads | Follow-up |
 
-KR's project documents (scopes, takeoffs, reviews, reports) are in the claude.ai "CES PLUS" project. Copy the ones you need into reference/ (see README).
+KR's project documents from the claude.ai "CES PLUS" project were copied here on December 6, 2026: job documents in projects/<job>/ (a-club, dkja, prado, solano-prado, giannakopoulos, portela, ziggurat, ponce-park, buonocore, marlin with plans/, rocket-tower, bambu), weekly reports in projects/reports/, price files in reference/pricing/, the brand kit in reference/brand/, and general notes (CEDIA debrief, lead generation strategy, VNNOX comparison, NSM loads sheet) in reference/notes/. Still missing: past proposal PDFs for reference/quotes/ and the CES Spaces logo for reference/brand/.

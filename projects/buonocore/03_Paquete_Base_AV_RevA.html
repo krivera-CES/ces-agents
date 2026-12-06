@@ -1,0 +1,898 @@
+<title>Paquete Base AV Buonocore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root{
+    --navy:#0B1D31; --blue:#3750EB; --ink:#1A1A1A; --muted:#5B6672;
+    --rule:#C9CFD6; --row:#F5F7F9; --label:#EEF1F5;
+    --bg:#FFFFFF; --surface:#FFFFFF; --panel:#F5F7F9;
+    --navy-head:#0B1D31; --navy-head-ink:#FFFFFF;
+    --flag-b:#9B2C2C; --flag-b-bg:#FBEEEE;
+    --hair:#E3E7EC;
+    --sans:Arial,"Helvetica Neue",Helvetica,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --maxw:1120px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --navy:#9FB6D0; --blue:#8496FF; --ink:#E6EAEF; --muted:#94A3B1;
+      --rule:#2B3946; --row:#111C26; --label:#16222E;
+      --bg:#0A121A; --surface:#0E1822; --panel:#111C26;
+      --navy-head:#132638; --navy-head-ink:#EAF0F7;
+      --flag-b:#E8908C; --flag-b-bg:#2A1618;
+      --hair:#22303C;
+    }
+  }
+  :root[data-theme="dark"]{
+    --navy:#9FB6D0; --blue:#8496FF; --ink:#E6EAEF; --muted:#94A3B1;
+    --rule:#2B3946; --row:#111C26; --label:#16222E;
+    --bg:#0A121A; --surface:#0E1822; --panel:#111C26;
+    --navy-head:#132638; --navy-head-ink:#EAF0F7;
+    --flag-b:#E8908C; --flag-b-bg:#2A1618;
+    --hair:#22303C;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px 96px;}
+
+  /* ---------- Cabecera ---------- */
+  .band{background:#0B1D31; color:#fff; padding:26px 0 24px; margin-bottom:34px;}
+  .band .wrap{padding-bottom:0;}
+  .band-grid{display:flex; flex-wrap:wrap; gap:20px; align-items:flex-end; justify-content:space-between;}
+  .mark{display:flex; align-items:center; gap:13px;}
+  .mark-badge{
+    width:42px;height:42px;border-radius:50%;background:#fff;
+    display:grid;place-items:center;flex:none;
+  }
+  .mark-badge span{color:#3750EB;font-size:27px;line-height:1;font-weight:700;margin-top:-2px;}
+  .mark-name{font-size:19px;font-weight:700;letter-spacing:.02em;color:#fff;}
+  .mark-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8FA3B8;margin-top:2px;}
+  .band-right{text-align:right;}
+  .doc-type{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#fff;font-weight:700;}
+  .doc-class{font-size:11.5px;color:#8FA3B8;margin-top:3px;}
+
+  /* ---------- Título ---------- */
+  h1{
+    font-size:23px;text-transform:uppercase;letter-spacing:.03em;
+    color:var(--navy);margin:0 0 6px;text-wrap:balance;font-weight:700;
+  }
+  .subtitle{font-style:italic;color:var(--muted);font-size:14.5px;margin:0 0 10px;}
+  .rule-blue{height:1px;background:var(--blue);border:0;margin:0 0 24px;}
+
+  /* ---------- Bloque de datos ---------- */
+  .datablock{
+    display:grid;grid-template-columns:auto 1fr auto 1fr;
+    border:1px solid var(--rule);margin-bottom:26px;font-size:13px;
+  }
+  .datablock dt{
+    background:var(--label);font-weight:700;color:var(--navy);
+    padding:7px 12px;border-bottom:1px solid var(--rule);white-space:nowrap;
+  }
+  .datablock dd{
+    margin:0;padding:7px 12px;border-bottom:1px solid var(--rule);color:var(--ink);
+  }
+  .datablock dt:nth-last-of-type(-n+2),
+  .datablock dd:nth-last-of-type(-n+2){border-bottom:0;}
+  @media (max-width:720px){
+    .datablock{grid-template-columns:auto 1fr;}
+    .datablock dt:nth-last-of-type(-n+2),
+    .datablock dd:nth-last-of-type(-n+2){border-bottom:1px solid var(--rule);}
+  }
+
+  .frame{font-size:14.5px;color:var(--ink);margin:0 0 30px;max-width:74ch;}
+  .frame strong{color:var(--navy);}
+
+  /* ---------- Índice de hojas ---------- */
+  .index{border:1px solid var(--rule);margin-bottom:38px;}
+  .index-h{
+    background:var(--navy-head);color:var(--navy-head-ink);
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    padding:8px 14px;font-weight:700;
+  }
+  .index ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));}
+  .index li{border-bottom:1px solid var(--hair);border-right:1px solid var(--hair);}
+  .index a{
+    display:flex;gap:11px;align-items:baseline;padding:9px 14px;
+    text-decoration:none;color:var(--ink);font-size:13.5px;
+  }
+  .index a:hover{background:var(--row);}
+  .index a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;}
+  .index .code{font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600;flex:none;}
+
+  /* ---------- Secciones ---------- */
+  section{margin:0 0 46px;scroll-margin-top:16px;}
+  .sheet-head{
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    border-bottom:2px solid var(--navy);padding-bottom:7px;margin-bottom:18px;
+  }
+  .sheet-code{
+    font-family:var(--mono);font-size:13px;font-weight:600;color:var(--blue);
+    letter-spacing:.02em;flex:none;
+  }
+  .sheet-title{
+    font-size:16.5px;font-weight:700;color:var(--navy);
+    text-transform:uppercase;letter-spacing:.025em;margin:0;
+  }
+  .sheet-note{font-size:12.5px;color:var(--muted);margin-left:auto;font-style:italic;}
+
+  h3{font-size:14px;color:var(--navy);margin:26px 0 9px;font-weight:700;}
+  h3:first-of-type{margin-top:0;}
+  p{margin:0 0 12px;max-width:78ch;}
+  .lead{max-width:78ch;color:var(--ink);}
+  .muted{color:var(--muted);}
+  small{font-size:12.5px;}
+
+  /* ---------- Chips de estado ---------- */
+  .chip{
+    display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+    line-height:1;padding:3px 6px;border-radius:2px;letter-spacing:.04em;
+    vertical-align:baseline;white-space:nowrap;
+  }
+  .c-t{background:var(--navy-head);color:var(--navy-head-ink);}
+  .c-p{border:1px solid var(--blue);color:var(--blue);padding:2px 5px;}
+  .c-b{background:var(--flag-b-bg);color:var(--flag-b);border:1px solid var(--flag-b);padding:2px 5px;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;margin:0 0 24px;color:var(--muted);}
+  .legend span b{color:var(--ink);font-weight:400;}
+
+  /* ---------- Tablas ---------- */
+  .tw{overflow-x:auto;margin:0 0 18px;border:1px solid var(--rule);}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:640px;}
+  thead th{
+    background:var(--navy-head);color:var(--navy-head-ink);
+    text-align:left;padding:8px 11px;font-weight:700;font-size:11.5px;
+    letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
+    border-right:1px solid rgba(255,255,255,.13);
+  }
+  thead th:last-child{border-right:0;}
+  tbody td{padding:7px 11px;border-bottom:1px solid var(--hair);vertical-align:top;
+    font-variant-numeric:tabular-nums;}
+  tbody tr:nth-child(even){background:var(--row);}
+  tbody tr:last-child td{border-bottom:0;}
+  td.num,th.num{text-align:right;}
+  .rm{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--navy);white-space:nowrap;}
+  .mono{font-family:var(--mono);font-size:12px;}
+  .lvl td{background:var(--label)!important;font-weight:700;color:var(--navy);
+    font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;}
+  .tot td{background:var(--label)!important;font-weight:700;color:var(--navy);}
+
+  /* ---------- Nota de cierre ---------- */
+  .note{
+    border-top:2px solid var(--navy);border-bottom:2px solid var(--navy);
+    background:var(--panel);padding:15px 18px;margin:22px 0;
+  }
+  .note-lead{color:var(--blue);font-weight:700;font-size:12px;
+    letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px;}
+  .note p{margin:0 0 8px;font-size:13.5px;}
+  .note p:last-child{margin:0;}
+
+  /* ---------- Diagramas ---------- */
+  figure{margin:0 0 20px;border:1px solid var(--rule);background:var(--surface);}
+  figure .fig-body{overflow-x:auto;padding:20px 16px;}
+  figcaption{
+    font-size:12px;color:var(--muted);padding:8px 14px;
+    border-top:1px solid var(--hair);background:var(--panel);
+  }
+  svg{display:block;margin:0 auto;}
+  .s-box{fill:var(--surface);stroke:var(--navy);stroke-width:1.4;}
+  .s-box-a{fill:var(--label);stroke:var(--navy);stroke-width:1.4;}
+  .s-head{fill:var(--navy-head);}
+  .s-ht{fill:var(--navy-head-ink);font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.09em;}
+  .s-t{fill:var(--ink);font-family:var(--sans);font-size:11.5px;}
+  .s-tb{fill:var(--navy);font-family:var(--sans);font-size:12px;font-weight:700;}
+  .s-tm{fill:var(--muted);font-family:var(--sans);font-size:10px;}
+  .s-mono{fill:var(--blue);font-family:var(--mono);font-size:10px;font-weight:600;}
+  .s-line{stroke:var(--navy);stroke-width:1.4;fill:none;}
+  .s-line-d{stroke:var(--blue);stroke-width:1.4;fill:none;stroke-dasharray:5 3;}
+  .s-u{fill:var(--muted);font-family:var(--mono);font-size:9px;}
+  .s-rail{fill:var(--label);stroke:var(--rule);stroke-width:1;}
+
+  ul.tight{margin:0 0 14px;padding-left:19px;}
+  ul.tight li{margin-bottom:5px;max-width:76ch;}
+
+  footer{
+    border-top:1px solid var(--navy);margin-top:50px;padding-top:12px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:12px;color:var(--muted);
+  }
+  a{color:var(--blue);}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+
+<div class="band">
+  <div class="wrap">
+    <div class="band-grid">
+      <div class="mark">
+        <div class="mark-badge"><span>+</span></div>
+        <div>
+          <div class="mark-name">CES+ Spaces</div>
+          <div class="mark-sub">Residencial · AV y bajo voltaje</div>
+        </div>
+      </div>
+      <div class="band-right">
+        <div class="doc-type">Paquete base de diseño AV</div>
+        <div class="doc-class">Documento interno · Confidencial</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <h1>Residencia Buonocore — Paquete base AV</h1>
+  <p class="subtitle">Diseño propuesto por CES+ Spaces para revisión del cliente · Revisión A</p>
+  <hr class="rule-blue">
+
+  <dl class="datablock">
+    <dt>Proyecto</dt><dd>Residencia Buonocore, 2 niveles + casa de piscina</dd>
+    <dt>Ubicación</dt><dd>10952 Monte Rosa Dr, Palm Beach Gardens FL 33412</dd>
+    <dt>Lote</dt><dd>Panther National at Avenir, POD 14, Lote 37</dd>
+    <dt>Cliente</dt><dd>Greg y Jaime Buonocore</dd>
+    <dt>Contratista</dt><dd>Jason — primer proyecto en conjunto</dd>
+    <dt>Área bajo aire</dt><dd>7,146 pie² (A1.0) · 10,855 pie² brutos</dd>
+    <dt>Fase</dt><dd>Diseño. El precio se emite después de la aprobación</dd>
+    <dt>Fecha</dt><dd>28 de agosto de 2026</dd>
+  </dl>
+
+  <p class="frame">Este paquete define el alcance base de AV y bajo voltaje para la residencia: <strong>77 canales de control de iluminación, 17 teclados, 20 zonas de audio, 10 televisores, 62 puntos de datos y una plataforma Verkada de 11 cámaras, 3 puertas y alarma.</strong> El diseño se apoya en los datos que ya existen en el juego de permiso y propone el resto. Cada renglón indica de dónde viene: hoja de plano o propuesta de CES+. Lo que no se puede diseñar todavía está marcado y explicado en la hoja AV-11.</p>
+
+  <nav class="index" aria-label="Índice de hojas">
+    <div class="index-h">Índice del paquete</div>
+    <ol>
+      <li><a href="#av1"><span class="code">AV-1</span> Arquitectura del sistema</a></li>
+      <li><a href="#av2"><span class="code">AV-2</span> Cédula de dispositivos por cuarto</a></li>
+      <li><a href="#av3"><span class="code">AV-3</span> Control de iluminación</a></li>
+      <li><a href="#av4"><span class="code">AV-4</span> Audio distribuido</a></li>
+      <li><a href="#av5"><span class="code">AV-5</span> Video</a></li>
+      <li><a href="#av6"><span class="code">AV-6</span> Red</a></li>
+      <li><a href="#av7"><span class="code">AV-7</span> Verkada</a></li>
+      <li><a href="#av8"><span class="code">AV-8</span> Cortinas</a></li>
+      <li><a href="#av9"><span class="code">AV-9</span> Elevación de rack, cuarto 103</a></li>
+      <li><a href="#av10"><span class="code">AV-10</span> Resumen de conteos</a></li>
+      <li><a href="#av11"><span class="code">AV-11</span> Pendientes de decisión</a></li>
+    </ol>
+  </nav>
+
+  <div class="legend">
+    <span><b class="chip c-t">T</b>&nbsp; <b>Trazado</b> — está en un plano, se cita la hoja</span>
+    <span><b class="chip c-p">P</b>&nbsp; <b>Propuesta CES+</b> — diseño nuestro, no existe en el juego</span>
+    <span><b class="chip c-b">B</b>&nbsp; <b>Bloqueado</b> — falta una decisión o un conteo</span>
+  </div>
+
+  <!-- ============ AV-1 ============ -->
+  <section id="av1">
+    <div class="sheet-head">
+      <span class="sheet-code">AV-1</span>
+      <h2 class="sheet-title">Arquitectura del sistema</h2>
+      <span class="sheet-note">Diagrama unifilar, sin escala</span>
+    </div>
+
+    <p class="lead">La cabecera está fijada por el juego de permiso: el <strong>cuarto 103 “A/V”</strong> lo nombran el arquitecto, el ingeniero eléctrico (unifilar E1.0) y el interiorista. Ahí ya viven los tres gabinetes de control de iluminación LCA, LCB y LCC. El diseño agrega dos nodos satélite para acortar cableado: uno en el cuarto <strong>209</strong> (A/C de nivel 2) y otro en <strong>P-STO 118</strong> (bodega de la casa de piscina).</p>
+
+    <figure>
+      <div class="fig-body">
+        <svg viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="Diagrama de arquitectura: cabecera en cuarto 103 con dos nodos satélite en cuartos 209 y P-STO 118, y una espina de control Cresnet hacia los teclados y gabinetes de iluminación.">
+          <!-- ISP -->
+          <rect x="20" y="18" width="130" height="40" rx="2" class="s-box-a"/>
+          <text x="85" y="36" class="s-tb" text-anchor="middle">Servicio ISP</text>
+          <text x="85" y="50" class="s-tm" text-anchor="middle">+ respaldo LTE</text>
+          <path d="M85 58 L85 92" class="s-line"/>
+          <path d="M85 92 L200 92" class="s-line"/>
+
+          <!-- Cabecera 103 -->
+          <rect x="200" y="18" width="330" height="286" rx="2" class="s-box"/>
+          <rect x="200" y="18" width="330" height="24" class="s-head"/>
+          <text x="212" y="34" class="s-ht">CUARTO 103 — CABECERA A/V</text>
+
+          <rect x="216" y="56" width="140" height="34" rx="2" class="s-box-a"/>
+          <text x="286" y="77" class="s-t" text-anchor="middle">UDM-Pro</text>
+          <rect x="372" y="56" width="142" height="34" rx="2" class="s-box-a"/>
+          <text x="443" y="72" class="s-t" text-anchor="middle">Switch 48P PoE</text>
+          <text x="443" y="84" class="s-tm" text-anchor="middle">núcleo</text>
+          <path d="M356 73 L372 73" class="s-line"/>
+
+          <rect x="216" y="104" width="140" height="34" rx="2" class="s-box-a"/>
+          <text x="286" y="125" class="s-t" text-anchor="middle">Crestron CP4-R</text>
+          <rect x="372" y="104" width="142" height="34" rx="2" class="s-box-a"/>
+          <text x="443" y="120" class="s-t" text-anchor="middle">DM-NAX ×3</text>
+          <text x="443" y="132" class="s-tm" text-anchor="middle">24 zonas amplificadas</text>
+
+          <rect x="216" y="152" width="140" height="34" rx="2" class="s-box-a"/>
+          <text x="286" y="168" class="s-t" text-anchor="middle">AVPro Edge</text>
+          <text x="286" y="180" class="s-tm" text-anchor="middle">matriz de video</text>
+          <rect x="372" y="152" width="142" height="34" rx="2" class="s-box-a"/>
+          <text x="443" y="168" class="s-t" text-anchor="middle">Verkada</text>
+          <text x="443" y="180" class="s-tm" text-anchor="middle">alarma + acceso</text>
+
+          <rect x="216" y="200" width="298" height="42" rx="2" class="s-box-a"/>
+          <text x="365" y="217" class="s-t" text-anchor="middle">Gabinetes LCA · LCB · LCC</text>
+          <text x="365" y="231" class="s-tm" text-anchor="middle">77 canales activos · 9 módulos de dimmeo + 3 de velocidad</text>
+          <text x="216" y="262" class="s-mono">E1.0 — alimentación 40/2 por gabinete, tablero A</text>
+          <text x="216" y="278" class="s-mono">B-31 “SECURITY SYSTEM” 20/1 — panel de alarma</text>
+          <text x="216" y="294" class="s-mono">Sin NVR: grabación a bordo de cámara</text>
+
+          <!-- Satélite 209 -->
+          <path d="M530 100 L600 100" class="s-line"/>
+          <rect x="600" y="60" width="280" height="90" rx="2" class="s-box"/>
+          <rect x="600" y="60" width="280" height="24" class="s-head"/>
+          <text x="612" y="76" class="s-ht">CUARTO 209 — SATÉLITE NIVEL 2</text>
+          <text x="612" y="103" class="s-t">Switch 24P PoE</text>
+          <text x="612" y="121" class="s-tm">Acorta cada corrida de nivel 2 unos 60 pies</text>
+          <text x="612" y="139" class="s-tm">Sirve 14 cuartos, 2 APs, 4 televisores</text>
+
+          <!-- Satélite 118 -->
+          <path d="M530 220 L565 220 L565 210 L600 210" class="s-line"/>
+          <rect x="600" y="170" width="280" height="90" rx="2" class="s-box"/>
+          <rect x="600" y="170" width="280" height="24" class="s-head"/>
+          <text x="612" y="186" class="s-ht">P-STO 118 — SATÉLITE CASA PISCINA</text>
+          <text x="612" y="213" class="s-t">Switch 16P PoE</text>
+          <text x="612" y="231" class="s-tm">Evita 10 corridas de 200 pies desde el 103</text>
+          <text x="612" y="249" class="s-tm">Corrida enterrada en tubería · coordinar con hardscape</text>
+
+          <!-- Espina de control -->
+          <rect x="20" y="330" width="860" height="90" rx="2" class="s-box"/>
+          <rect x="20" y="330" width="860" height="24" class="s-head"/>
+          <text x="32" y="346" class="s-ht">ESPINA DE CONTROL — CRESNET DESDE CP4-R</text>
+          <text x="32" y="374" class="s-t">17 teclados</text>
+          <text x="32" y="391" class="s-tm">ID-1E / ID-2E · 14 en nivel 1, 3 en nivel 2</text>
+          <text x="32" y="406" class="s-tm">El de Terraza 110 debe ser versión intemperie</text>
+          <text x="330" y="374" class="s-t">2 pantallas táctiles</text>
+          <text x="330" y="391" class="s-tm">Sala 121 y Lounge 201</text>
+          <text x="560" y="374" class="s-t">7 termostatos + humidistato</text>
+          <text x="560" y="391" class="s-tm">M1.0 · integración, suministro del mecánico</text>
+          <path d="M286 138 L286 300 L286 330" class="s-line-d"/>
+
+          <!-- Nota -->
+          <rect x="20" y="444" width="860" height="96" rx="2" class="s-rail"/>
+          <text x="36" y="468" class="s-tb">Frontera de plataformas</text>
+          <text x="36" y="490" class="s-t">La red se queda en Ubiquiti: Verkada no hace WiFi ni ruteo.</text>
+          <text x="36" y="510" class="s-t">Verkada no aparece como socio de integración de Crestron — la seguridad vive en su propia app.</text>
+          <text x="36" y="530" class="s-t">Ver hoja AV-7 para las tres salidas posibles a ese punto.</text>
+        </svg>
+      </div>
+      <figcaption>AV-1 · Cabecera y nodos satélite. La topología de tres puntos depende de que el contratista entregue clóset en el 209 y en P-STO 118; si no, todo baja a un núcleo único en el 103 y el cableado sube unos 2,400 pies.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ AV-2 ============ -->
+  <section id="av2">
+    <div class="sheet-head">
+      <span class="sheet-code">AV-2</span>
+      <h2 class="sheet-title">Cédula de dispositivos por cuarto</h2>
+      <span class="sheet-note">Numeración de cuartos: A2.0A / A2.0B / A2.1A</span>
+    </div>
+
+    <p class="lead">Es la hoja maestra del paquete. Cada renglón usa el número de cuarto del arquitecto, y cada dispositivo que aparece en las demás hojas se refiere a esta numeración. Las cantidades de iluminación vienen del cuadro E4.0; las de televisores, de E2.0 y E2.1; las de teclados, de ID-1E e ID-2E. Todo lo demás es propuesta de CES+.</p>
+
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th>Cuarto</th>
+            <th class="num">Canales luz</th>
+            <th class="num">Teclado</th>
+            <th>Audio</th>
+            <th>Video</th>
+            <th class="num">Datos</th>
+            <th>Verkada</th>
+            <th>Cortinas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="lvl"><td colspan="8">Nivel 1</td></tr>
+          <tr><td class="rm">100 Vestíbulo</td><td class="num">1</td><td class="num">1 <span class="chip c-t">T</span></td><td>Z6 · 2 parlantes</td><td>—</td><td class="num">2</td><td>Intercom + lectora + cámara C1</td><td>—</td></tr>
+          <tr><td class="rm">101 Escalera</td><td class="num">3</td><td class="num">—</td><td>Z6 (compartida)</td><td>—</td><td class="num">1</td><td>—</td><td>2 · vanos de 11′-0″</td></tr>
+          <tr><td class="rm">102 Garaje</td><td class="num">1</td><td class="num">—</td><td>opcional</td><td>—</td><td class="num">2</td><td>Control de portón</td><td>—</td></tr>
+          <tr><td class="rm">103 A/V</td><td class="num">—</td><td class="num">—</td><td colspan="5"><strong>Cabecera.</strong> Rack principal, LCA/LCB/LCC, núcleo de red, alarma y controladora de acceso</td></tr>
+          <tr><td class="rm">105 Baño ppal.</td><td class="num">14</td><td class="num">2 <span class="chip c-t">T</span></td><td>Z8 · 2 parlantes</td><td>opcional espejo</td><td class="num">—</td><td>—</td><td>opcional</td></tr>
+          <tr><td class="rm">106 Clóset Hers</td><td class="num">1</td><td class="num">—</td><td>opcional</td><td>—</td><td class="num">1</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">107 Dorm. ppal.</td><td class="num">4</td><td class="num">1</td><td>Z7 · 2 parlantes</td><td>TV-1 · 75″</td><td class="num">2</td><td>—</td><td>1 corrediza + ventanas</td></tr>
+          <tr><td class="rm">108 Medio baño</td><td class="num">4</td><td class="num">1 <span class="chip c-t">T</span></td><td>opcional</td><td>—</td><td class="num">—</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">109 Clóset His</td><td class="num">1</td><td class="num">—</td><td>opcional</td><td>—</td><td class="num">1</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">110 Terraza cub.</td><td class="num">3</td><td class="num">1 <span class="chip c-t">T</span></td><td>Z16 · 4 parlantes</td><td>TV-2 · 75″ ext.</td><td class="num">3</td><td>Cámaras C6 y C7</td><td>2 pantallas Fenetex <span class="chip c-t">T</span></td></tr>
+          <tr><td class="rm">112–114 Alberca</td><td class="num">3</td><td class="num">—</td><td>Z17 · 4 bollard + sub</td><td>—</td><td class="num">—</td><td>Cámara C8</td><td>—</td></tr>
+          <tr><td class="rm">115 Terraza piscina</td><td class="num">1</td><td class="num">—</td><td>Z18 · 2 parlantes</td><td>TV-6 · 65″ ext.</td><td class="num">2</td><td>Cámara C8 (plafón)</td><td>—</td></tr>
+          <tr><td class="rm">116 Vestidor</td><td class="num">2</td><td class="num">—</td><td>Z18 (compartida)</td><td>—</td><td class="num">1</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">117 Cabaña</td><td class="num">1</td><td class="num">1 <span class="chip c-t">T</span></td><td>—</td><td>—</td><td class="num">1</td><td>Lectora + cámara C11</td><td>—</td></tr>
+          <tr><td class="rm">118 P-STO</td><td class="num">—</td><td class="num">—</td><td colspan="5"><strong>Satélite.</strong> Switch 16P PoE de la casa de piscina</td></tr>
+          <tr><td class="rm">121 Sala</td><td class="num">3</td><td class="num">1 <span class="chip c-t">T</span></td><td>Z1 · 4 parlantes</td><td>TV-3 · 85″ nicho 5″</td><td class="num">3</td><td>—</td><td>2 · 20′-0″ y 18′-8″</td></tr>
+          <tr><td class="rm">122 Comedor</td><td class="num">4</td><td class="num">—</td><td>Z3 · 2 parlantes</td><td>—</td><td class="num">1</td><td>—</td><td>1</td></tr>
+          <tr><td class="rm">122 Cava</td><td class="num">2</td><td class="num">—</td><td>opcional Z22</td><td>—</td><td class="num">1</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">123 Keeping Rm</td><td class="num">3</td><td class="num">1</td><td>Z2 · 4 parlantes</td><td>TV-4 · 85″ nicho 5″</td><td class="num">3</td><td>—</td><td>1</td></tr>
+          <tr><td class="rm">124 Keeping Kitchen</td><td class="num">1</td><td class="num">1</td><td>Z5 · 2 parlantes</td><td>—</td><td class="num">1</td><td>—</td><td>1</td></tr>
+          <tr><td class="rm">125 Despensa</td><td class="num">1</td><td class="num">—</td><td>—</td><td>—</td><td class="num">—</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">126 Cocina</td><td class="num">5</td><td class="num">1</td><td>Z4 · 2 parlantes</td><td>opcional</td><td class="num">2</td><td>—</td><td>1</td></tr>
+          <tr><td class="rm">127 Garaje</td><td class="num">1</td><td class="num">—</td><td>opcional</td><td>—</td><td class="num">2</td><td>Control de portón + cámara C5</td><td>—</td></tr>
+          <tr><td class="rm">128 Scullery</td><td class="num">1</td><td class="num">—</td><td>opcional</td><td>—</td><td class="num">1</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">129 Mud Room</td><td class="num">1</td><td class="num">1</td><td>Z10 · 2 parlantes</td><td>—</td><td class="num">1</td><td>Lectora + cámara C10</td><td>—</td></tr>
+          <tr><td class="rm">130 Lavandería</td><td class="num">1</td><td class="num">—</td><td>Z10 (compartida)</td><td>—</td><td class="num">1</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">132 Baño</td><td class="num">1</td><td class="num">—</td><td>opcional</td><td>—</td><td class="num">—</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">133 Suite Jr</td><td class="num">1</td><td class="num">1</td><td>Z9 · 2 parlantes</td><td>TV-5 · 65″</td><td class="num">2</td><td>—</td><td>1</td></tr>
+          <tr><td class="rm">Cocina de verano</td><td class="num">1</td><td class="num">—</td><td>Z19 · 2 parlantes</td><td>opcional</td><td class="num">1</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">Exteriores / jardín</td><td class="num">7</td><td class="num">—</td><td>opcional Z21</td><td>—</td><td class="num">—</td><td>Cámaras C2·C3·C4·C9</td><td>—</td></tr>
+
+          <tr class="lvl"><td colspan="8">Nivel 2</td></tr>
+          <tr><td class="rm">201 Lounge</td><td class="num">1</td><td class="num">1 <span class="chip c-t">T</span></td><td>Z11 · 2 parlantes</td><td>TV-8 · 75″</td><td class="num">3</td><td>—</td><td>1</td></tr>
+          <tr><td class="rm">202 Baño</td><td class="num">4</td><td class="num">—</td><td>opcional</td><td>—</td><td class="num">—</td><td>—</td><td>opcional</td></tr>
+          <tr><td class="rm">203 Lavandería</td><td class="num">1</td><td class="num">—</td><td>opcional</td><td>—</td><td class="num">1</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">204 Dormitorio</td><td class="num">1</td><td class="num">1</td><td>Z13 · 2 parlantes</td><td>TV-7 · 65″</td><td class="num">2</td><td>—</td><td>1 · opaca + velo</td></tr>
+          <tr><td class="rm">206 Terraza cub.</td><td class="num">2</td><td class="num">—</td><td>Z20 · 2 parlantes</td><td>opcional</td><td class="num">2</td><td>—</td><td>opcional</td></tr>
+          <tr><td class="rm">207 Oficina</td><td class="num">3</td><td class="num">1</td><td>Z12 · 2 parlantes</td><td>opcional</td><td class="num">3</td><td>—</td><td>1</td></tr>
+          <tr><td class="rm">209 A/C</td><td class="num">—</td><td class="num">—</td><td colspan="5"><strong>Satélite.</strong> Switch 24P PoE de nivel 2</td></tr>
+          <tr><td class="rm">210 Baño</td><td class="num">4</td><td class="num">—</td><td>opcional</td><td>—</td><td class="num">—</td><td>—</td><td>opcional</td></tr>
+          <tr><td class="rm">212 Dormitorio</td><td class="num">1</td><td class="num">1 <span class="chip c-t">T</span></td><td>Z14 · 2 parlantes</td><td>TV-9 · 65″</td><td class="num">2</td><td>—</td><td>1 · opaca + velo</td></tr>
+          <tr><td class="rm">214 Baño</td><td class="num">1</td><td class="num">—</td><td>opcional</td><td>—</td><td class="num">—</td><td>—</td><td>—</td></tr>
+          <tr><td class="rm">216 Dormitorio</td><td class="num">1</td><td class="num">1 <span class="chip c-t">T</span></td><td>Z15 · 2 parlantes</td><td>TV-10 · 65″</td><td class="num">2</td><td>—</td><td>1 · opaca + velo</td></tr>
+          <tr><td class="rm">Pasillo nivel 2</td><td class="num">1</td><td class="num">—</td><td>—</td><td>—</td><td class="num">2</td><td>—</td><td>—</td></tr>
+
+          <tr class="tot"><td>Totales</td><td class="num">77</td><td class="num">17</td><td>20 zonas</td><td>10 TV</td><td class="num">62</td><td>11 cám · 3 puertas</td><td>por contar</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <p class="note-lead">Nota de coordinación</p>
+      <p>Los cuartos 104, 111, 119, 131, 205, 208, 211, 213 y 215 no reciben dispositivo en el alcance base. Aparecen en el juego pero son cuartos de máquinas, clósets o terrazas descubiertas sin equipo propuesto.</p>
+      <p>El cuarto 122 está duplicado en el plano A2.0A: el mismo número identifica al comedor y a la cava. Aquí se tratan como dos cuartos distintos. Debe corregirse por RFI antes de emitir la cédula final.</p>
+    </div>
+  </section>
+
+  <!-- ============ AV-3 ============ -->
+  <section id="av3">
+    <div class="sheet-head">
+      <span class="sheet-code">AV-3</span>
+      <h2 class="sheet-title">Control de iluminación</h2>
+      <span class="sheet-note">Fuente: cuadros LCA / LCB / LCC de la hoja E4.0</span>
+    </div>
+
+    <p class="lead">Los tres cuadros del ingeniero se transcribieron circuito por circuito y la suma de watts de cada uno coincide con el total impreso en la hoja, así que la transcripción está verificada. De ahí sale el conteo de módulos.</p>
+
+    <h3>3.1 Canales por tipo de carga</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Tipo de carga</th><th class="num">LCA</th><th class="num">LCB</th><th class="num">LCC</th><th class="num">Total</th><th>Módulo asignado</th></tr></thead>
+        <tbody>
+          <tr><td>LED DIM</td><td class="num">19</td><td class="num">22</td><td class="num">17</td><td class="num">58</td><td>CLX-2DIMU8</td></tr>
+          <tr><td>STRIP LIGHT</td><td class="num">4</td><td class="num">4</td><td class="num">0</td><td class="num">8</td><td>CLX-2DIMU8 o FLV8 <span class="chip c-b">B</span></td></tr>
+          <tr><td>MAG XFORMER DIM (paisaje)</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">3</td><td>CLX-2DIMU8</td></tr>
+          <tr><td>MOTOR SPEED (ventiladores)</td><td class="num">0</td><td class="num">6</td><td class="num">2</td><td class="num">8</td><td>Módulo de velocidad, no dimmer</td></tr>
+          <tr class="tot"><td>Canales activos</td><td class="num">23</td><td class="num">32</td><td class="num">22</td><td class="num">77</td><td>—</td></tr>
+          <tr><td>Posiciones reservadas o en blanco</td><td class="num">27</td><td class="num">24</td><td class="num">13</td><td class="num">64</td><td>Ver 3.3</td></tr>
+          <tr class="tot"><td>Posiciones dibujadas</td><td class="num">50</td><td class="num">56</td><td class="num">35</td><td class="num">141</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.2 Módulos propuestos</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Parte</th><th class="num">Cant.</th><th class="num">Canales</th><th>Sirve</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">CLX-2DIMU8</td><td class="num">9</td><td class="num">72</td><td>58 LED DIM + 8 tira LED + 3 paisaje = 69 cargas, 3 canales de reserva</td></tr>
+          <tr><td class="mono">Módulo de velocidad 4 ch</td><td class="num">3</td><td class="num">12</td><td>8 canales de ventilador, 4 de reserva</td></tr>
+          <tr><td class="mono">CLX-2DIMFLV8</td><td class="num">hasta 5</td><td class="num">—</td><td>Sustituye 1:1 a los DIMU8 si los drivers resultan 0-10V <span class="chip c-b">B</span></td></tr>
+          <tr><td class="mono">Gabinete CAEN</td><td class="num">3 + 1</td><td class="num">—</td><td>Espeja LCA/LCB/LCC en el 103, más uno en la casa de piscina</td></tr>
+          <tr><td class="mono">CP4-R</td><td class="num">1</td><td class="num">—</td><td>Procesador principal</td></tr>
+          <tr><td class="mono">HZ2-KPCN</td><td class="num">17</td><td class="num">—</td><td>Teclados. El de Terraza 110 debe ser variante intemperie</td></tr>
+          <tr><td class="mono">TSW-1070</td><td class="num">2</td><td class="num">—</td><td>Pantallas táctiles: Sala 121 y Lounge 201</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.3 Los tres puntos que hay que resolver antes de fabricar</h3>
+    <ul class="tight">
+      <li><strong>Los 8 canales de ventilador no son dimmeo.</strong> Un CLX-2DIMU8 sobre un motor es problema de garantía y de ruido audible. Van en módulo de velocidad. Quien dimensione dividiendo 77 entre 8 va a dejar estos ocho canales mal, y el error aparece hasta la puesta en marcha.</li>
+      <li><strong>77 canales activos contra 141 posiciones dibujadas.</strong> Diseñar a lo activo son 9 módulos de dimmeo; diseñar a la capacidad dibujada son 18. Es la variable más grande del proyecto y la decide el cliente, no nosotros.</li>
+      <li><strong>El tipo de driver no está dicho en ninguna hoja.</strong> Si los coves y las tiras son 0-10V se convierten a FLV8 y el electricista necesita jalar un conductor de control que nadie le ha pedido. Se resuelve con las fichas técnicas del paquete de luminarias.</li>
+    </ul>
+
+    <div class="note">
+      <p class="note-lead">Argumento comercial</p>
+      <p>En las hojas ID-1E e ID-2E hay 38 subíndices de tres vías y 10 de cuatro vías. En un sistema de teclados esa conmutación desaparece por completo, lo que es un crédito directo al electricista. Vale la pena ponerlo sobre la mesa con el contratista.</p>
+    </div>
+  </section>
+
+  <!-- ============ AV-4 ============ -->
+  <section id="av4">
+    <div class="sheet-head">
+      <span class="sheet-code">AV-4</span>
+      <h2 class="sheet-title">Audio distribuido</h2>
+      <span class="sheet-note">Propuesta CES+ · no hay parlantes en el juego de permiso</span>
+    </div>
+
+    <p class="lead">No existe ningún parlante dibujado en las 149 hojas, así que el diseño de audio es enteramente nuestro. Veinte zonas cubren la casa, la casa de piscina y las cuatro áreas exteriores de estar.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Zona</th><th>Cuarto</th><th class="num">Parlantes</th><th>Familia</th><th>Amplificador</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Z1</td><td class="rm">121 Sala</td><td class="num">4</td><td>Origin en cielo</td><td>NAX-A 1</td></tr>
+          <tr><td class="mono">Z2</td><td class="rm">123 Keeping Rm</td><td class="num">4</td><td>Origin en cielo</td><td>NAX-A 2</td></tr>
+          <tr><td class="mono">Z3</td><td class="rm">122 Comedor</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-A 3</td></tr>
+          <tr><td class="mono">Z4</td><td class="rm">126 Cocina</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-A 4</td></tr>
+          <tr><td class="mono">Z5</td><td class="rm">124 Keeping Kitchen</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-A 5</td></tr>
+          <tr><td class="mono">Z6</td><td class="rm">100 + 101 Vestíbulo y escalera</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-A 6</td></tr>
+          <tr><td class="mono">Z7</td><td class="rm">107 Dormitorio principal</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-A 7</td></tr>
+          <tr><td class="mono">Z8</td><td class="rm">105 Baño principal</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-A 8</td></tr>
+          <tr><td class="mono">Z9</td><td class="rm">133 Suite Jr</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-B 1</td></tr>
+          <tr><td class="mono">Z10</td><td class="rm">129 + 130 Mud y lavandería</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-B 2</td></tr>
+          <tr><td class="mono">Z11</td><td class="rm">201 Lounge</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-B 3</td></tr>
+          <tr><td class="mono">Z12</td><td class="rm">207 Oficina</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-B 4</td></tr>
+          <tr><td class="mono">Z13</td><td class="rm">204 Dormitorio</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-B 5</td></tr>
+          <tr><td class="mono">Z14</td><td class="rm">212 Dormitorio</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-B 6</td></tr>
+          <tr><td class="mono">Z15</td><td class="rm">216 Dormitorio</td><td class="num">2</td><td>Origin en cielo</td><td>NAX-B 7</td></tr>
+          <tr><td class="mono">Z16</td><td class="rm">110 Terraza cubierta</td><td class="num">4</td><td>Coastal Source</td><td>NAX-B 8</td></tr>
+          <tr><td class="mono">Z17</td><td class="rm">112–114 Alberca y fogata</td><td class="num">4 + sub</td><td>Coastal Source bollard</td><td>NAX-C 1 + canal de sub</td></tr>
+          <tr><td class="mono">Z18</td><td class="rm">115 + 116 Terraza y vestidor</td><td class="num">2</td><td>Coastal Source</td><td>NAX-C 2</td></tr>
+          <tr><td class="mono">Z19</td><td class="rm">Cocina de verano</td><td class="num">2</td><td>Coastal Source</td><td>NAX-C 3</td></tr>
+          <tr><td class="mono">Z20</td><td class="rm">206 Terraza cubierta N2</td><td class="num">2</td><td>Coastal Source</td><td>NAX-C 4</td></tr>
+          <tr class="tot"><td colspan="2">Base</td><td class="num">48 + 1 sub</td><td>34 interiores · 14 exteriores</td><td>21 canales de 24</td></tr>
+          <tr><td class="mono">Z21–Z24</td><td class="rm">Entrada · cava · garajes · sauna</td><td class="num">—</td><td colspan="2">Opcionales, ocupan los 3 canales de reserva</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <p class="note-lead">Decisión de dimensionamiento del amplificador</p>
+      <p>Con dos DM-NAX-8ZSA y un 4ZSA quedan 20 zonas compradas y 21 canales en uso contando el subwoofer: el sistema nace lleno, sin reserva. Cualquier zona que el cliente pida después obliga a comprar amplificador, rehacer el rack y volver a programar.</p>
+      <p>El diseño base propone <strong>tres DM-NAX-8ZSA, 24 canales, 21 en uso y 3 de reserva.</strong> El sobrecosto es de cuatro zonas hoy y deja pagadas por adelantado la cava, los dos garajes y la entrada, que después solo necesitan parlante y cable. Es la decisión de mejor relación entre costo hoy y costo evitado.</p>
+    </div>
+
+    <h3>4.1 Restricción que condiciona cinco de las mejores zonas</h3>
+    <p>Sala 121, Keeping Room 123, Comedor 122, Dormitorio principal 107 y las terrazas 110 y 115 llevan cielo de <strong>madera machimbrada teñida</strong> según ID-1R y el Builder Book. Empotrar parlantes implica cortar madera de acabado, y el corte no se parcha. El diseño ofrece tres caminos y los tres deben decidirse antes de que suba el cielo:</p>
+    <ul class="tight">
+      <li>Corte con anillo de acabado suministrado por el ebanista, para que empate con la veta.</li>
+      <li>Parlante en muro en el perímetro. No toca el cielo, cambia la imagen sonora.</li>
+      <li>Drivers lineales ocultos en los coves LED de 4″ mínimo que ID-1R ya especifica. Es la salida más elegante y cambia la ruta de cableado.</li>
+    </ul>
+    <p><small class="muted">La misma restricción aplica a las cámaras de plafón y a los access points de esos cuartos. Conviene resolverla una sola vez para los tres sistemas.</small></p>
+  </section>
+
+  <!-- ============ AV-5 ============ -->
+  <section id="av5">
+    <div class="sheet-head">
+      <span class="sheet-code">AV-5</span>
+      <h2 class="sheet-title">Video</h2>
+      <span class="sheet-note">Ubicaciones trazadas en E2.0 y E2.1</span>
+    </div>
+
+    <p class="lead">Las diez ubicaciones vienen de las plantas de fuerza del ingeniero, con su circuito y su altura. Los tamaños de la Sala y del Keeping Room los fija la hoja ID-5; los demás son propuesta.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>TV</th><th>Cuarto</th><th>Circuito</th><th>Altura</th><th>Tamaño</th><th>Soporte</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">TV-1</td><td class="rm">107 Dormitorio ppal.</td><td class="mono">A-29</td><td>sin anotar</td><td>75″ <span class="chip c-p">P</span></td><td>Fijo delgado</td></tr>
+          <tr><td class="mono">TV-2</td><td class="rm">110 Terraza cubierta</td><td class="mono">B-28</td><td>+72″</td><td>75″ intemperie <span class="chip c-p">P</span></td><td>Intemperie anticorrosivo</td></tr>
+          <tr><td class="mono">TV-3</td><td class="rm">121 Sala</td><td class="mono">B-12</td><td>+72″</td><td><strong>85″</strong> <span class="chip c-t">T</span></td><td>Plano bajo perfil, nicho 5″</td></tr>
+          <tr><td class="mono">TV-4</td><td class="rm">123 Keeping Rm</td><td class="mono">B-25</td><td>+72″</td><td><strong>85″</strong> <span class="chip c-t">T</span></td><td>Plano bajo perfil, nicho 5″</td></tr>
+          <tr><td class="mono">TV-5</td><td class="rm">133 Suite Jr</td><td class="mono">B-27</td><td>+72″</td><td>65″ <span class="chip c-p">P</span></td><td>Fijo delgado</td></tr>
+          <tr><td class="mono">TV-6</td><td class="rm">115 Terraza piscina</td><td class="mono">D-15</td><td>+72″</td><td>65″ intemperie <span class="chip c-p">P</span></td><td>Intemperie anticorrosivo</td></tr>
+          <tr><td class="mono">TV-7</td><td class="rm">204 Dormitorio</td><td class="mono">C-15/17</td><td>+72″</td><td>65″ <span class="chip c-p">P</span></td><td>Fijo delgado</td></tr>
+          <tr><td class="mono">TV-8</td><td class="rm">201 Lounge</td><td class="mono">C-6</td><td>+72″</td><td>75″ <span class="chip c-p">P</span></td><td>Fijo delgado</td></tr>
+          <tr><td class="mono">TV-9</td><td class="rm">212 Dormitorio</td><td class="mono">C-4</td><td>+72″</td><td>65″ <span class="chip c-p">P</span></td><td>Fijo delgado</td></tr>
+          <tr><td class="mono">TV-10</td><td class="rm">216 Dormitorio</td><td class="mono">C-3</td><td>+72″</td><td>65″ <span class="chip c-p">P</span></td><td>Fijo delgado</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.1 El muro de chimenea manda sobre el diseño de video</h3>
+    <p>La hoja ID-5 acota un nicho de <strong>5″ de profundidad para un televisor de 85″ en las dos caras del muro</strong>, con una chimenea de vapor de agua de 98″ en medio. Después del panel y su soporte no queda prácticamente nada, así que <strong>ningún soporte inclinable o articulado cabe</strong> y ninguna fuente puede vivir detrás del televisor. Eso obliga a que todas las fuentes estén en el rack del 103 y lleguen por HDBaseT o AVoIP, lo que fija el conteo de receptores en diez.</p>
+    <p>El soporte tiene que seleccionarse <strong>antes</strong> de que el ebanista construya el nicho, y el refuerzo estructural para dos paneles de 85″ en un mismo muro necesita revisión del estructural. Es una reunión de coordinación con contratista, ebanista, proveedor de la chimenea y estructural, antes de enmarcar.</p>
+
+    <h3>5.2 Alcance de distribución</h3>
+    <ul class="tight">
+      <li>Matriz AVPro Edge en el cuarto 103, con 10 receptores, uno por pantalla.</li>
+      <li>Cuatro fuentes en charola de rack. El cliente todavía no ha especificado ninguna, así que la cantidad es propuesta.</li>
+      <li>El suministro de los televisores no está asignado a nadie en el juego. Debe definirse en contrato.</li>
+      <li>Sin cuarto de cine en el proyecto. Si el cliente quiere sonido envolvente, los candidatos son Sala 121, Keeping Room 123 y Lounge 201, con un procesador Anthem MRX como opcional.</li>
+    </ul>
+  </section>
+
+  <!-- ============ AV-6 ============ -->
+  <section id="av6">
+    <div class="sheet-head">
+      <span class="sheet-code">AV-6</span>
+      <h2 class="sheet-title">Red</h2>
+      <span class="sheet-note">Ubiquiti · Verkada no hace WiFi ni ruteo</span>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Nodo</th><th>Equipo</th><th class="num">Puertos</th><th>Sirve</th></tr></thead>
+        <tbody>
+          <tr><td class="rm">103 A/V</td><td>UDM-Pro + switch 48P PoE</td><td class="num">48</td><td>Nivel 1, exteriores, cabecera, APs 1–4, cámaras del perímetro</td></tr>
+          <tr><td class="rm">209 A/C</td><td>Switch 24P PoE</td><td class="num">24</td><td>Nivel 2 completo, APs 5–6, cuatro televisores</td></tr>
+          <tr><td class="rm">118 P-STO</td><td>Switch 16P PoE</td><td class="num">16</td><td>Casa de piscina, cámaras C8 y C11, lectora de cabaña</td></tr>
+          <tr class="tot"><td colspan="2">Total instalado</td><td class="num">88</td><td>62 puntos activos · 26 de reserva (29%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.1 Access points — 7</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>AP</th><th>Ubicación</th><th>Razón de cobertura</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">AP-1</td><td class="rm">100 / 101 Vestíbulo y escalera</td><td>La escalera es un volumen abierto de 25′-6″, así que un solo AP cubre los dos niveles en ese punto</td></tr>
+          <tr><td class="mono">AP-2</td><td class="rm">Pasillo entre 105 / 107 y 121</td><td>Suite principal. Muros de mampostería y perfil metálico atenúan fuerte</td></tr>
+          <tr><td class="mono">AP-3</td><td class="rm">126 / 123 Cocina y Keeping</td><td>Toda el ala oriente, incluido el 124</td></tr>
+          <tr><td class="mono">AP-4</td><td class="rm">133 / 130 Ala sur</td><td>Cuartos 128 a 133</td></tr>
+          <tr><td class="mono">AP-5</td><td class="rm">Pasillo nivel 2 cerca del 209</td><td>Cuartos 201 a 205</td></tr>
+          <tr><td class="mono">AP-6</td><td class="rm">Pasillo nivel 2 cerca del 212</td><td>Cuartos 207 a 216</td></tr>
+          <tr><td class="mono">AP-7</td><td class="rm">110 Plafón de terraza</td><td>Intemperie. Terraza, alberca, fogata, cocina de verano, sun shelf</td></tr>
+          <tr><td class="mono">AP-8</td><td class="rm">117 Casa de piscina</td><td>Opcional, si el cliente quiere cobertura de llamadas en la alberca</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><small class="muted">La densidad es de aproximadamente 1,020 pie² por AP en interiores, deliberadamente conservadora. La leyenda de muros de A2.1B indica mampostería al exterior y tabla-roca sobre perfil metálico al interior, que son las dos peores condiciones para propagación en 5 y 6 GHz. Una regla de 1,500 pie² por AP funciona en estructura de madera y aquí no.</small></p>
+
+    <h3>6.2 Dos requisitos que la migración a Verkada agrega</h3>
+    <ul class="tight">
+      <li><strong>Presupuesto PoE en watts, no solo puertos.</strong> Las cámaras, el intercom y la controladora de acceso son PoE y algunos modelos piden 802.3at o bt. Recontar puertos y olvidar watts es el error clásico al cambiar a Verkada. Se entrega como cálculo aparte.</li>
+      <li><strong>Falla de WAN redundante.</strong> Verkada se administra desde la nube. Sin internet las cámaras siguen grabando localmente, pero el cliente pierde vista remota y administración. Un segundo enlace o respaldo celular en el gateway deja de ser lujo y pasa a ser requisito.</li>
+    </ul>
+  </section>
+
+  <!-- ============ AV-7 ============ -->
+  <section id="av7">
+    <div class="sheet-head">
+      <span class="sheet-code">AV-7</span>
+      <h2 class="sheet-title">Verkada — seguridad</h2>
+      <span class="sheet-note">Plataforma completa por instrucción del cliente</span>
+    </div>
+
+    <h3>7.1 Cámaras — 11</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Cám.</th><th>Ubicación</th><th>Familia</th><th>Razón de línea de vista</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">C1</td><td class="rm">100 Entrada principal</td><td>Domo exterior</td><td>Las dos hojas de entrada de 3′-0″ × 9′-0″. Puede quedar cubierta por el intercom</td></tr>
+          <tr><td class="mono">C2–C3</td><td class="rm">Motor court</td><td><strong>Multisensor</strong></td><td>Un solo equipo cubre las dos ramas del acceso. Ver nota 7.4</td></tr>
+          <tr><td class="mono">C4</td><td class="rm">Patio lateral norte</td><td>Bala</td><td>Colindancia de 175′, corredor ciego de tiro largo</td></tr>
+          <tr><td class="mono">C5</td><td class="rm">Patio lateral sur</td><td>Bala</td><td>Equipos de alberca, generador y condensadoras — blanco de robo</td></tr>
+          <tr><td class="mono">C6–C7</td><td class="rm">110 Terraza, dos extremos</td><td>Domo exterior</td><td>Terraza, jacuzzi, fogata, sun shelf, cocina de verano</td></tr>
+          <tr><td class="mono">C8</td><td class="rm">115 Plafón casa piscina</td><td>Domo exterior</td><td>Mira al poniente y cubre la alberca desde fuera. Es la línea de vista que la casa no tiene</td></tr>
+          <tr><td class="mono">C9</td><td class="rm">Fachada posterior</td><td>Bala</td><td>Colindancia oriente, 130.8′ hasta el lago. El acceso sin barda</td></tr>
+          <tr><td class="mono">C10</td><td class="rm">129 Puerta lateral</td><td>Domo</td><td>Entrada secundaria, la de uso diario</td></tr>
+          <tr><td class="mono">C11</td><td class="rm">117 / 119 Cabaña y sauna</td><td>Domo</td><td>Accesos de la casa de piscina y ducha exterior</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.2 Control de acceso, intercom y alarma</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Sistema</th><th>Ubicación</th><th>Coordinación requerida</th></tr></thead>
+        <tbody>
+          <tr><td>Puerta controlada 1</td><td class="rm">100 Entrada principal</td><td>Puerta tipo 1, (2) 3′-0″ × 9′-0″, aluminio y vidrio</td></tr>
+          <tr><td>Puerta controlada 2</td><td class="rm">129 Mud Room</td><td>Puerta de uso diario</td></tr>
+          <tr><td>Puerta controlada 3</td><td class="rm">117 Cabaña</td><td>Acceso al área de alberca</td></tr>
+          <tr><td>Intercom</td><td class="rm">100 Vestíbulo</td><td>PoE, caja de respaldo específica. Desplaza al timbre y chime de la leyenda de E2.0</td></tr>
+          <tr><td>Panel de alarma</td><td class="rm">103 A/V</td><td>Alimentación ya existe: tablero B circuito 31, 20/1, 1 kVA <span class="chip c-t">T</span></td></tr>
+          <tr><td>Teclado de alarma</td><td class="rm">100 y 129</td><td>En los dos accesos de uso</td></tr>
+          <tr><td>Contactos de apertura</td><td>Por definir</td><td>Se cuentan sobre los mismos vanos que las cortinas <span class="chip c-b">B</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <p class="note-lead">Coordinación de herrajes — hay que emitirla antes de que se compren las puertas</p>
+      <p>Cada puerta controlada necesita cerradura eléctrica o electroimán, botón de salida y contacto de posición. Eso no es alcance de CES+: es del proveedor de herrajes y del contratista. Si las puertas llegan sin preparación eléctrica, no hay control de acceso y la corrección es cara.</p>
+      <p>El cuadro de puertas de la hoja A2.1B ya trae los trece tipos exteriores con material y marco, que es justo lo que el proveedor necesita. La hoja de requisitos por puerta se arma sobre ese cuadro.</p>
+    </div>
+
+    <h3>7.3 Licenciamiento — se habla con el cliente en diseño, no en la renovación</h3>
+    <ul class="tight">
+      <li>La licencia es <strong>obligatoria por dispositivo</strong>: una por cámara y una por puerta controlada. No es opcional.</li>
+      <li>Los plazos son de 1, 5 o 10 años. El paquete se presenta con <strong>5 y 10 años lado a lado, con su costo por año</strong>, para que el cliente decida con el número a la vista.</li>
+      <li>Las licencias se sincronizan a una sola fecha de vencimiento por organización. No vencen por separado.</li>
+      <li>Al vencer hay <strong>30 días de gracia y después se pierde el acceso a la plataforma</strong>. Los equipos siguen grabando y la grabación se recupera al restablecer la licencia, pero el cliente no puede ver ni administrar nada.</li>
+    </ul>
+    <p>De ahí salen dos preguntas que se cierran <strong>antes de dar de alta el primer equipo</strong>, porque los dispositivos se registran en una organización durante la instalación: quién es el titular de la organización, y quién administra la renovación. En una casa no hay un área de sistemas vigilando un aviso de vencimiento, y un correo perdido a los cinco años deja al cliente sin acceso a su sistema de seguridad. Como la compra va por distribuidor, conviene dejar por escrito quién avisa y quién factura.</p>
+
+    <h3>7.4 Dos decisiones de diseño que vale la pena señalar</h3>
+    <ul class="tight">
+      <li><strong>Multisensor en el motor court.</strong> Un solo equipo cubre las dos ramas del acceso en lugar de dos domos. Con licenciamiento por dispositivo, eso ahorra una licencia y un punto de datos por toda la vida del sistema, no solo el equipo. Es la optimización más clara del set.</li>
+      <li><strong>Sin NVR, la cámara es el grabador.</strong> Libera espacio de rack en el 103, que hace falta porque ahí ya viven los tres gabinetes de iluminación. La contrapartida es que si roban o falla una cámara se pierde su grabación, así que conviene respaldo en nube extendido al menos en la entrada y el motor court.</li>
+    </ul>
+
+    <div class="note">
+      <p class="note-lead">Frontera de plataformas — conversación pendiente con el cliente</p>
+      <p>Verkada no aparece en su lista pública de socios de integración con Crestron, Control4, Savant ni Lutron. Con esta combinación, la seguridad vive en su propia aplicación y <strong>las cámaras no se ven en la pantalla táctil de la sala</strong>, que es exactamente lo que el cliente va a esperar.</p>
+      <p>Hay tres salidas: aceptar dos aplicaciones, que es lo normal en instalaciones Verkada y no cuesta nada; cotizar integración por API, que es desarrollo a la medida y no un driver de catálogo; o confirmar con el representante si existe un driver de terceros. Lo importante es que la conversación pase ahora y no en la entrega.</p>
+    </div>
+  </section>
+
+  <!-- ============ AV-8 ============ -->
+  <section id="av8">
+    <div class="sheet-head">
+      <span class="sheet-code">AV-8</span>
+      <h2 class="sheet-title">Cortinas motorizadas</h2>
+      <span class="sheet-note">Intención de diseño · cantidades bloqueadas</span>
+    </div>
+
+    <p class="lead">El ingeniero ya previó cortinas: hay dos circuitos dedicados en el tablero B, uno para cada nivel, más el circuito de pantallas exteriores. Pero no hay ninguna cortina dibujada ni cuadro de tratamientos, y el cuadro de ventanas de A2.1B lista 26 tipos con medidas y sin cantidades. Las cantidades no se pueden dar todavía. Lo que sí se puede fijar es la intención de diseño por cuarto.</p>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Cuarto</th><th>Vano de control</th><th>Tipo propuesto</th><th>Nota de diseño</th></tr></thead>
+        <tbody>
+          <tr><td class="rm">121 Sala</td><td class="mono">Puerta 6 · 20′-0″ × 11′-0″</td><td>Translúcida</td><td><strong>Ensamble de motor acoplado.</strong> No es producto de catálogo</td></tr>
+          <tr><td class="rm">121 / 123</td><td class="mono">Puerta 5 · 18′-8″ × 11′-0″</td><td>Translúcida</td><td>Igual. Los dos vanos mandan sobre el tiempo de entrega del proyecto</td></tr>
+          <tr><td class="rm">107 Dormitorio ppal.</td><td class="mono">Puerta 11 · 16′-10″ × 9′-6″</td><td>Opaca + velo</td><td>Doble sistema en el mismo cajillo</td></tr>
+          <tr><td class="rm">101 Escalera</td><td class="mono">Ventanas J y W · 11′-0″ alto</td><td>Translúcida</td><td>Caída de 11 pies. Acceso solo con elevador</td></tr>
+          <tr><td class="rm">204 · 212 · 216</td><td>Ventanas fijas</td><td>Opaca + velo</td><td>Dormitorios. Doble sistema</td></tr>
+          <tr><td class="rm">201 · 207</td><td>Corredizas y fijas</td><td>Translúcida</td><td>Lounge y oficina</td></tr>
+          <tr><td class="rm">122 · 124 · 126 · 133</td><td>Varios</td><td>Translúcida</td><td>Áreas de día</td></tr>
+          <tr><td class="rm">110 Terraza</td><td class="mono">Circuito B-28</td><td>Pantalla Fenetex <span class="chip c-t">T</span></td><td>Dos motores ya alimentados. Anti-insectos y huracán</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <p class="note-lead">Tarea que desbloquea dos entregables</p>
+      <p>Contar los vanos con tag en A2.0, A2.0A, A2.0B, A2.1A y A2.1B, cuarto por cuarto. Ese mismo conteo alimenta el cuadro de cortinas y el de contactos de apertura de la alarma Verkada: un solo ejercicio, dos entregables.</p>
+      <p>Es la tarea más urgente del paquete porque las cortinas tienen el tiempo de entrega más largo del proyecto. Una aprobación tardía aquí retrasa la entrega de la casa.</p>
+    </div>
+  </section>
+
+  <!-- ============ AV-9 ============ -->
+  <section id="av9">
+    <div class="sheet-head">
+      <span class="sheet-code">AV-9</span>
+      <h2 class="sheet-title">Elevación de rack — cuarto 103</h2>
+      <span class="sheet-note">Preliminar · dimensiones del cuarto por verificar en obra</span>
+    </div>
+
+    <figure>
+      <div class="fig-body">
+        <svg viewBox="0 0 760 660" width="760" height="660" role="img" aria-label="Elevación de rack de 27 unidades para el cuarto 103, con distribución de equipos por unidad y muro adyacente con los tres gabinetes de control de iluminación.">
+          <!-- Rack -->
+          <text x="40" y="22" class="s-tb">Rack principal · 27U</text>
+          <rect x="40" y="34" width="330" height="590" class="s-box"/>
+
+          <!-- Filas: y0=44, alto 20 por U -->
+          <!-- 27U..1U de arriba a abajo -->
+          <g>
+            <rect x="41" y="35" width="328" height="20" class="s-box-a"/><text x="52" y="49" class="s-t">Charola de ventilación</text><text x="356" y="49" class="s-u" text-anchor="end">27</text>
+            <rect x="41" y="55" width="328" height="40" class="s-box-a"/><text x="52" y="72" class="s-t">Panel de parcheo 48 puertos</text><text x="52" y="87" class="s-tm">Nivel 1, exteriores y cabecera</text><text x="356" y="72" class="s-u" text-anchor="end">26</text><text x="356" y="90" class="s-u" text-anchor="end">25</text>
+            <rect x="41" y="95" width="328" height="20" class="s-box-a"/><text x="52" y="109" class="s-t">Switch 48 puertos PoE</text><text x="356" y="109" class="s-u" text-anchor="end">24</text>
+            <rect x="41" y="115" width="328" height="20" class="s-box-a"/><text x="52" y="129" class="s-t">Panel de parcheo 24 puertos</text><text x="356" y="129" class="s-u" text-anchor="end">23</text>
+            <rect x="41" y="135" width="328" height="20" class="s-box-a"/><text x="52" y="149" class="s-t">UDM-Pro</text><text x="356" y="149" class="s-u" text-anchor="end">22</text>
+            <rect x="41" y="155" width="328" height="20" class="s-box"/><text x="52" y="169" class="s-tm">Ventilación</text><text x="356" y="169" class="s-u" text-anchor="end">21</text>
+            <rect x="41" y="175" width="328" height="60" class="s-box-a"/><text x="52" y="192" class="s-t">Matriz AVPro Edge</text><text x="52" y="207" class="s-tm">10 receptores en campo</text><text x="52" y="224" class="s-tm">Todas las fuentes viven aquí: el nicho de 5″ no admite equipo</text><text x="356" y="192" class="s-u" text-anchor="end">20</text><text x="356" y="210" class="s-u" text-anchor="end">19</text><text x="356" y="228" class="s-u" text-anchor="end">18</text>
+            <rect x="41" y="235" width="328" height="20" class="s-box"/><text x="52" y="249" class="s-tm">Ventilación</text><text x="356" y="249" class="s-u" text-anchor="end">17</text>
+            <rect x="41" y="255" width="328" height="60" class="s-box-a"/><text x="52" y="272" class="s-t">DM-NAX-8ZSA · tres unidades</text><text x="52" y="287" class="s-tm">24 canales amplificados</text><text x="52" y="304" class="s-tm">21 en uso · 3 de reserva</text><text x="356" y="272" class="s-u" text-anchor="end">16</text><text x="356" y="290" class="s-u" text-anchor="end">15</text><text x="356" y="308" class="s-u" text-anchor="end">14</text>
+            <rect x="41" y="315" width="328" height="20" class="s-box"/><text x="52" y="329" class="s-tm">Ventilación</text><text x="356" y="329" class="s-u" text-anchor="end">13</text>
+            <rect x="41" y="335" width="328" height="40" class="s-box-a"/><text x="52" y="352" class="s-t">Crestron CP4-R + fuentes Cresnet</text><text x="52" y="367" class="s-tm">17 teclados · 2 pantallas táctiles</text><text x="356" y="352" class="s-u" text-anchor="end">12</text><text x="356" y="370" class="s-u" text-anchor="end">11</text>
+            <rect x="41" y="375" width="328" height="20" class="s-box-a"/><text x="52" y="389" class="s-t">Verkada — panel de alarma</text><text x="356" y="389" class="s-u" text-anchor="end">10</text>
+            <rect x="41" y="395" width="328" height="20" class="s-box-a"/><text x="52" y="409" class="s-t">Verkada — controladora de acceso, 3 puertas</text><text x="356" y="409" class="s-u" text-anchor="end">9</text>
+            <rect x="41" y="415" width="328" height="40" class="s-box-a"/><text x="52" y="432" class="s-t">Charola de fuentes</text><text x="52" y="447" class="s-tm">4 reproductores · cantidad por confirmar con el cliente</text><text x="356" y="432" class="s-u" text-anchor="end">8</text><text x="356" y="450" class="s-u" text-anchor="end">7</text>
+            <rect x="41" y="455" width="328" height="40" class="s-box"/><text x="52" y="472" class="s-tm">Reserva — 2U</text><text x="52" y="487" class="s-tm">Crecimiento previsto</text><text x="356" y="472" class="s-u" text-anchor="end">6</text><text x="356" y="490" class="s-u" text-anchor="end">5</text>
+            <rect x="41" y="495" width="328" height="40" class="s-box-a"/><text x="52" y="512" class="s-t">UPS</text><text x="52" y="527" class="s-tm">Respalda control, red y seguridad</text><text x="356" y="512" class="s-u" text-anchor="end">4</text><text x="356" y="530" class="s-u" text-anchor="end">3</text>
+            <rect x="41" y="535" width="328" height="40" class="s-box-a"/><text x="52" y="552" class="s-t">Distribución eléctrica y administración de cable</text><text x="356" y="552" class="s-u" text-anchor="end">2</text><text x="356" y="570" class="s-u" text-anchor="end">1</text>
+            <rect x="41" y="575" width="328" height="48" class="s-box"/><text x="52" y="595" class="s-tm">Ventilación inferior · entrada de aire</text><text x="52" y="612" class="s-mono">Carga térmica se emite a UCE Design — M2.0 nota 7</text>
+          </g>
+
+          <!-- Muro adyacente -->
+          <text x="410" y="22" class="s-tb">Muro adyacente — gabinetes del electricista</text>
+          <rect x="410" y="34" width="310" height="150" class="s-box"/>
+          <rect x="410" y="34" width="310" height="24" class="s-head"/>
+          <text x="422" y="50" class="s-ht">LCA · LCB · LCC</text>
+          <text x="422" y="78" class="s-t">Tres gabinetes independientes</text>
+          <text x="422" y="96" class="s-tm">Alimentación 40/2 cada uno, tablero A</text>
+          <text x="422" y="114" class="s-tm">77 canales activos de 141 posiciones dibujadas</text>
+          <text x="422" y="132" class="s-tm">9 módulos de dimmeo + 3 de velocidad</text>
+          <text x="422" y="156" class="s-mono">Conflicto de calibre por RFI: 3#6 en el unifilar</text>
+          <text x="422" y="172" class="s-mono">contra 40/2 con #8 en el cuadro del tablero A</text>
+
+          <rect x="410" y="200" width="310" height="130" class="s-rail"/>
+          <text x="424" y="224" class="s-tb">Advertencias de espacio</text>
+          <text x="424" y="248" class="s-t">El cuarto 103 no está acotado de forma legible</text>
+          <text x="424" y="266" class="s-t">en las hojas revisadas. Verificar en obra antes</text>
+          <text x="424" y="284" class="s-t">de fabricar. Tres gabinetes de iluminación más</text>
+          <text x="424" y="302" class="s-t">un rack de 27U más espacio de servicio es</text>
+          <text x="424" y="320" class="s-t">bastante para un clóset pequeño.</text>
+
+          <rect x="410" y="348" width="310" height="150" class="s-box"/>
+          <text x="424" y="372" class="s-tb">Servido por AHU-4</text>
+          <text x="424" y="396" class="s-t">La nota clave 7 de M2.0 condiciona el</text>
+          <text x="424" y="414" class="s-t">dimensionamiento de AHU-4 a que CES+</text>
+          <text x="424" y="432" class="s-t">defina el equipo del cuarto. Es una obligación</text>
+          <text x="424" y="450" class="s-t">con fecha, ya sellada en un plano firmado.</text>
+          <text x="424" y="476" class="s-mono">La carta de carga térmica se emite aunque</text>
+          <text x="424" y="492" class="s-mono">el rack siga siendo preliminar.</text>
+        </svg>
+      </div>
+      <figcaption>AV-9 · Elevación preliminar. Se propone un rack de 27U con 2U de reserva. Sin NVR, la grabación vive a bordo de cada cámara, lo que libera el espacio que de otro modo ocuparía el grabador.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ AV-10 ============ -->
+  <section id="av10">
+    <div class="sheet-head">
+      <span class="sheet-code">AV-10</span>
+      <h2 class="sheet-title">Resumen de conteos</h2>
+      <span class="sheet-note">Alcance base · sin opcionales</span>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Sistema</th><th>Concepto</th><th class="num">Cant.</th><th>Origen</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="4">Iluminación</td><td>Canales activos de control</td><td class="num">77</td><td>E4.0 <span class="chip c-t">T</span></td></tr>
+          <tr><td>Módulos de dimmeo</td><td class="num">9</td><td>Cálculo sobre E4.0</td></tr>
+          <tr><td>Módulos de velocidad de ventilador</td><td class="num">3</td><td>Cálculo sobre E4.0</td></tr>
+          <tr><td>Teclados</td><td class="num">17</td><td>ID-1E / ID-2E <span class="chip c-t">T</span></td></tr>
+          <tr><td rowspan="3">Audio</td><td>Zonas en uso</td><td class="num">20</td><td>Propuesta CES+</td></tr>
+          <tr><td>Canales amplificados comprados</td><td class="num">24</td><td>3 de reserva</td></tr>
+          <tr><td>Parlantes</td><td class="num">48 + 1 sub</td><td>34 interiores · 14 exteriores</td></tr>
+          <tr><td rowspan="2">Video</td><td>Televisores</td><td class="num">10</td><td>E2.0 / E2.1 <span class="chip c-t">T</span></td></tr>
+          <tr><td>Receptores de matriz</td><td class="num">10</td><td>Uno por pantalla</td></tr>
+          <tr><td rowspan="3">Red</td><td>Puntos de datos</td><td class="num">62</td><td>Propuesta CES+</td></tr>
+          <tr><td>Puertos instalados</td><td class="num">88</td><td>29% de reserva</td></tr>
+          <tr><td>Access points</td><td class="num">7</td><td>Propuesta CES+</td></tr>
+          <tr><td rowspan="4">Verkada</td><td>Cámaras</td><td class="num">11</td><td>Propuesta CES+</td></tr>
+          <tr><td>Puertas controladas</td><td class="num">3</td><td>Propuesta CES+</td></tr>
+          <tr><td>Intercom</td><td class="num">1</td><td>Propuesta CES+</td></tr>
+          <tr><td>Panel de alarma</td><td class="num">1</td><td>Alimentación B-31 <span class="chip c-t">T</span></td></tr>
+          <tr><td rowspan="3">Cableado</td><td>Cat6</td><td class="num">~8,600 pies</td><td>Cálculo por corrida promedio</td></tr>
+          <tr><td>Cable de parlante</td><td class="num">~3,500 pies</td><td>Cálculo por corrida promedio</td></tr>
+          <tr><td>Cresnet</td><td class="num">~2,750 pies</td><td>Sin cortinas</td></tr>
+          <tr><td>Cortinas</td><td>Motores</td><td class="num">por contar</td><td>Bloqueado <span class="chip c-b">B</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><small class="muted">Las corridas promedio usadas para el cableado son de 82 pies en el ala poniente de nivel 1, 122 pies en el ala oriente, 101 pies en nivel 2 vía el satélite del 209 y 198 pies a la casa de piscina, más 10% de ineficiencia de ruteo. La cabecera está en el cuadrante noroeste y no al centro, lo que encarece el cableado; así está calculado.</small></p>
+  </section>
+
+  <!-- ============ AV-11 ============ -->
+  <section id="av11">
+    <div class="sheet-head">
+      <span class="sheet-code">AV-11</span>
+      <h2 class="sheet-title">Pendientes de decisión</h2>
+      <span class="sheet-note">Ordenados por cuánto bloquean el diseño</span>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th class="num">#</th><th>Decisión</th><th>Responde</th><th>Qué desbloquea</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Crestron o Control 4. Las hojas A2.3, ID-1E e ID-2E dicen “wall switch on Control 4 lighting system” y el símbolo está usado en planta</td><td>Cliente e interiorista</td><td>Todo el paquete de iluminación y teclados</td></tr>
+          <tr><td class="num">2</td><td>Tableros a 141 posiciones o a los 77 circuitos activos</td><td>Cliente</td><td>Duplica o mantiene el hardware de dimmeo</td></tr>
+          <tr><td class="num">3</td><td>Conteo de vanos con tag</td><td>Equipo CES+</td><td>Cortinas y contactos de alarma. El de mayor tiempo de entrega</td></tr>
+          <tr><td class="num">4</td><td>Cielos de machimbrado: corte, muro o cove</td><td>Cliente, interiorista y ebanista</td><td>Cinco zonas de audio, más cámaras y APs de plafón</td></tr>
+          <tr><td class="num">5</td><td>Titular de la organización Verkada y quién administra la renovación</td><td>Cliente y CES+</td><td>Se define antes de dar de alta el primer equipo</td></tr>
+          <tr><td class="num">6</td><td>Dos aplicaciones o integración por API para ver cámaras en la pantalla táctil</td><td>Cliente</td><td>La expectativa de operación diaria</td></tr>
+          <tr><td class="num">7</td><td>Herrajes de las tres puertas controladas</td><td>Contratista y proveedor</td><td>Antes de que se compren las puertas</td></tr>
+          <tr><td class="num">8</td><td>Quién suministra los diez televisores</td><td>Contratista</td><td>Selección de soporte del nicho de 5″</td></tr>
+          <tr><td class="num">9</td><td>Clóset en el 209 y en P-STO 118</td><td>Contratista</td><td>Topología de red y unos 2,400 pies de cable</td></tr>
+          <tr><td class="num">10</td><td>Tipo de driver LED: fase, ELV o 0-10V</td><td>Ingeniero y proveedor de luminarias</td><td>Reparto entre DIMU8 y FLV8, más un conductor de control</td></tr>
+          <tr><td class="num">11</td><td>Suministro de termostatos, humidistato y controlador BACnet</td><td>Contratista</td><td>Alcance de integración y 7 puntos de datos</td></tr>
+          <tr><td class="num">12</td><td>Sonido envolvente, cantidad de cámaras y alcance de audio en jardín</td><td>Cliente</td><td>Los tres paquetes opcionales</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <p class="note-lead">Lo que se emite esta semana, independientemente de lo anterior</p>
+      <p><strong>Solicitud de tubería y cajas de bajo voltaje</strong> al ingeniero y al contratista, antes del rough-in del electricista. Ningún plano asigna tubería, camisas ni cajas a nadie, y son alrededor de 120 ubicaciones de dispositivo, 17 cajas de teclado, tres gabinetes y corridas enterradas a la casa de piscina, con muros de mampostería. Se acompaña de una matriz de demarcación de una página. Es el riesgo más barato de cerrar y el más caro de dejar abierto, sobre todo siendo el primer proyecto con este contratista.</p>
+      <p><strong>Carta de carga térmica del cuarto 103</strong> al ingeniero mecánico, por la nota clave 7 de M2.0.</p>
+      <p><strong>Hoja de requisitos de herrajes</strong> para las tres puertas controladas, antes de que se compren las puertas.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>CES+ Spaces · Residencia Buonocore · Documento interno</span>
+    <span>Paquete base AV · Revisión A · 28-Ago-2026</span>
+  </footer>
+
+</div>
